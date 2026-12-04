@@ -165,7 +165,7 @@ export const Slide2: React.FC = () => {
 
               {/* Bride: Dr. Irwin */}
               <h2
-                className={`font-italiana font-normal -mt-2 pt-0 text-3xl sm:text-4xl md:text-[48px] text-[#531322] tracking-wide leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
+                className={`font-italiana font-normal -mt-2 pt-0 text-3xl sm:text-4xl md:text-[48px] text-[#531322] tracking-wide [word-spacing:-0.22em] leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
                   ? 'opacity-100 translate-y-0 delay-[1050ms]'
                   : 'opacity-0 translate-y-4'
                   }`}

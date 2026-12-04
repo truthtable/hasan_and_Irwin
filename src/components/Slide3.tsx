@@ -148,7 +148,7 @@ export const Slide3: React.FC = () => {
             <span className="font-sans text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-[#b88628] font-medium mb-1 sm:mb-2">
               The Bride
             </span>
-            <h3 className="font-italiana text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide mb-1 whitespace-nowrap drop-shadow-sm">
+            <h3 className="font-italiana text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide [word-spacing:-0.22em] mb-1 whitespace-nowrap drop-shadow-sm">
               Dr. Irwin
             </h3>
             <p

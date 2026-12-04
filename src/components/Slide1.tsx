@@ -103,7 +103,7 @@ export const Slide1: React.FC<Slide1Props> = ({ animate = true }) => {
 
             {/* Bride Name */}
             <h1
-              className={`font-italiana font-normal text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide whitespace-nowrap drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-bride' : 'opacity-0'
+              className={`font-italiana font-normal text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide [word-spacing:-0.22em] whitespace-nowrap drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-bride' : 'opacity-0'
                 }`}
             >
               Dr. Irwin
