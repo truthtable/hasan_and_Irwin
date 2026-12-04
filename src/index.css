@@ -1,0 +1,271 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+}
+
+/* Dove Wings Sprite Animation */
+@keyframes dove-wings {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: calc(100% * 6 / 5) 0;
+  }
+}
+
+/* Dove Bobbing / Gliding */
+@keyframes dove-bob {
+  0% {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  100% {
+    transform: translateY(5px) rotate(2.5deg);
+  }
+}
+
+/* Dove Flying across the sky */
+@keyframes dove-fly-left-to-right {
+  0% {
+    transform: translateX(-15vw);
+  }
+  50% {
+    transform: translateX(52vw) translateY(-14px);
+  }
+  100% {
+    transform: translateX(115vw) translateY(4px);
+  }
+}
+
+@keyframes dove-fly-right-to-left {
+  0% {
+    transform: scaleX(-1) translateX(-15vw);
+  }
+  50% {
+    transform: scaleX(-1) translateX(52vw) translateY(-12px);
+  }
+  100% {
+    transform: scaleX(-1) translateX(115vw) translateY(6px);
+  }
+}
+
+/* Lantern Swaying Animation */
+@keyframes lantern-sway-left {
+  0%, 100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes lantern-sway-right {
+  0%, 100% {
+    transform: rotate(3.2deg);
+  }
+  50% {
+    transform: rotate(-3.2deg);
+  }
+}
+
+.animate-lantern-left {
+  transform-origin: top center;
+  animation: lantern-sway-left 5.2s ease-in-out infinite;
+}
+
+.animate-lantern-right {
+  transform-origin: top center;
+  animation: lantern-sway-right 5.6s ease-in-out infinite 0.7s;
+}
+
+/* Falling Rose Petals */
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-80px) translateX(0) rotate(0deg) rotateX(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  85% {
+    opacity: var(--petal-opacity, 0.75);
+  }
+  100% {
+    transform: translateY(105vh) translateX(var(--petal-drift, 70px)) rotate(var(--petal-spin, 360deg)) rotateX(60deg);
+    opacity: 0;
+  }
+}
+
+.petal-particle {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: petal-fall var(--petal-duration, 14s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
+
+/* Elegant Text Entry Animations */
+@keyframes royal-fade-scale {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(-10px);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes royal-fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes divider-grow {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.15);
+  }
+  100% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ampersand-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4) rotate(-10deg);
+  }
+  70% {
+    transform: scale(1.15) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes letter-tracking-expand {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.08em;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.24em;
+    transform: translateY(0);
+  }
+}
+
+.anim-text-calligraphy {
+  animation: royal-fade-scale 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.anim-text-bismillah {
+  animation: royal-fade-up 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+}
+
+.anim-text-divider {
+  animation: divider-grow 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+}
+
+.anim-text-groom {
+  animation: royal-fade-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1.2s both;
+}
+
+.anim-text-ampersand {
+  animation: ampersand-pop 1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s both;
+}
+
+.anim-text-bride {
+  animation: royal-fade-up 1.3s cubic-bezier(0.16, 1, 0.3, 1) 1.7s both;
+}
+
+.anim-text-invite {
+  animation: letter-tracking-expand 1.4s cubic-bezier(0.16, 1, 0.3, 1) 2.1s both;
+}
+
+/* Floating Lanterns Flying Upward */
+@keyframes lantern-fly-up {
+  0% {
+    transform: translateY(105vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: var(--lantern-opacity, 0.75);
+  }
+  88% {
+    opacity: var(--lantern-opacity, 0.75);
+  }
+  100% {
+    transform: translateY(-25vh) translateX(var(--lantern-drift, 20px)) rotate(var(--lantern-rotate, 5deg));
+    opacity: 0;
+  }
+}
+
+.lantern-fly-particle {
+  position: absolute;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+  will-change: transform, opacity;
+  animation: lantern-fly-up var(--lantern-duration, 20s) linear infinite;
+  animation-delay: var(--lantern-delay, 0s);
+}
+
+@keyframes lantern-pulse-glow {
+  0%, 100% {
+    filter: drop-shadow(0 4px 10px rgba(220, 150, 60, 0.35)) brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 6px 16px rgba(245, 180, 80, 0.65)) brightness(1.1);
+    transform: scale(1.03);
+  }
+}
+
+.lantern-sway-glow {
+  animation: lantern-pulse-glow 4s ease-in-out infinite;
+}
+
+/* Slide 1 Scroll Indicator Bounce */
+@keyframes royal-scroll-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(7px);
+  }
+}
+
+.animate-scroll-bounce {
+  animation: royal-scroll-bounce 1.6s ease-in-out infinite;
+}
+
+
+
