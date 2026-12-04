@@ -29,7 +29,7 @@ export const Slide0: React.FC<Slide0Props> = ({ onFinish }) => {
     return () => clearTimeout(timer);
   }, [isFading, onFinish]);
 
-  // Handle video ending: stay on last frame, then cross-fade out
+  // Handle video ending: stay on last frame, then cross-fade out.
   const handleEnded = () => {
     if (videoRef.current) {
       videoRef.current.pause(); // Freeze exactly on last frame
@@ -68,7 +68,7 @@ export const Slide0: React.FC<Slide0Props> = ({ onFinish }) => {
         await video.play();
         setIsPlaying(true);
       } catch (err) {
-        console.warn('Autoplay waiting for user gesture:', err);
+        console.warn('Autoplay waiting for user gesture: ', err);
         setIsPlaying(false);
       }
     }
