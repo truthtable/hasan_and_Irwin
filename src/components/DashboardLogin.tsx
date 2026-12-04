@@ -2,7 +2,7 @@ import React, { useState, useCallback } from 'react';
 import { Lock, Eye, EyeOff, LogIn } from 'lucide-react';
 
 // SHA-256 hash of the dashboard password (never store raw password)
-const PASSWORD_HASH = '2e48b4de13c5be5bffecd3107a32a8e7ebca0fa7651a1836c62e5466e5f1e995';
+const PASSWORD_HASH = 'e8b1ca09e802f2cd361c7db71fa7907df680c35bbcf4c8e4e4574fc11fec8fe1';
 const SESSION_KEY = 'dashboard_auth';
 
 async function sha256(str: string): Promise<string> {
