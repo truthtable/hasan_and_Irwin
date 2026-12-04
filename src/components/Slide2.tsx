@@ -117,7 +117,7 @@ export const Slide2: React.FC = () => {
                   className="w-full h-auto object-contain mx-auto drop-shadow-[0_1px_3px_rgba(100,20,30,0.18)]"
                 />
               </div>
-              <span className='mt-[5px] leading-tight'>Masuma & Mohammad Quettawala</span>
+              <span className='mt-[5px] leading-tight'>Alnavaz &amp; Samsha Rayani</span>
               {/* Cordially Request Invitation Text */}
               <p
                 className={`italic font-normal leading-tight text-[12px] sm:text-[13.5px] mx-10 md:text-[14.5px] text-[#6d2535] max-w-[290px] sm:max-w-[340px] mt-2 sm:mt-2 transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
@@ -131,28 +131,26 @@ export const Slide2: React.FC = () => {
 
             {/* Middle Group: Groom & Bride Names */}
             <div className="flex flex-col items-center justify-center my-auto py-1 sm:py-2">
-              {/* Couple's Arabic Names Calligraphy Logo */}
+              {/* Couple Monogram Crest */}
               <div
-                className={`w-[48px] sm:w-[56px] md:w-[64px] mb-1 sm:mb-1.5 transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
+                className={`w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 mb-1 sm:mb-1.5 rounded-full border border-[#b5812d]/70 bg-[#fff9f0]/75 flex items-center justify-center shadow-sm transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
                   ? 'opacity-100 translate-y-0 delay-[750ms]'
                   : 'opacity-0 translate-y-3'
                   }`}
               >
-                <img
-                  src="./media/couples_arabic_names_logo.png"
-                  alt="Taha & Zainab Calligraphy Logo"
-                  className="w-full h-auto object-contain mx-auto drop-shadow-[0_1px_3px_rgba(100,20,30,0.15)] select-none pointer-events-none"
-                />
+                <span className="font-cinzel text-xs sm:text-sm md:text-base font-semibold text-[#531322] tracking-wider">
+                  H &amp; I
+                </span>
               </div>
 
-              {/* Groom: Taha */}
+              {/* Groom: Hasan */}
               <h2
-                className={`font-italiana font-normal text-4xl sm:text-5xl md:text-[56px] text-[#531322] tracking-wide leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
+                className={`font-italiana font-normal text-4xl sm:text-5xl md:text-[54px] text-[#531322] tracking-wide leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
                   ? 'opacity-100 translate-y-0 delay-[850ms]'
                   : 'opacity-0 translate-y-4'
                   }`}
               >
-                Taha
+                Hasan
               </h2>
 
               {/* Ampersand / and */}
@@ -162,17 +160,17 @@ export const Slide2: React.FC = () => {
                   : 'opacity-0 scale-75'
                   }`}
               >
-                &
+                &amp;
               </span>
 
-              {/* Bride: Zainab */}
+              {/* Bride: Dr. Irwin */}
               <h2
-                className={`font-italiana font-normal -mt-2 pt-0 text-4xl sm:text-5xl md:text-[56px] text-[#531322] tracking-wide leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
+                className={`font-italiana font-normal -mt-2 pt-0 text-3xl sm:text-4xl md:text-[48px] text-[#531322] tracking-wide leading-tight transition-[transform,opacity] duration-700 ease-out transform-gpu will-change-[transform,opacity] ${isOpen
                   ? 'opacity-100 translate-y-0 delay-[1050ms]'
                   : 'opacity-0 translate-y-4'
                   }`}
               >
-                Zainab
+                Dr. Irwin
               </h2>
 
               {/* Daughter of caption */}
@@ -188,7 +186,7 @@ export const Slide2: React.FC = () => {
                 ? 'opacity-100 translate-y-0 delay-[1150ms]'
                 : 'opacity-0 translate-y-3'
                 }`}>
-                Rashida & Najmuddin<br />Tinwala
+                Iqbal &amp; Anjum<br />Meghani
               </span>
             </div>
 

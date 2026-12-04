@@ -72,27 +72,25 @@ export const Slide1: React.FC<Slide1Props> = ({ animate = true }) => {
           />
         </div>
 
-        {/* Couple's Arabic Names Calligraphy Logo */}
+        {/* Couple Monogram Crest (replaces old Arabic calligraphy image) */}
         <div
-          className={`w-[68px] sm:w-[84px] md:w-[96px] my-1 sm:my-2 drop-shadow-[0_2px_6px_rgba(100,20,30,0.18)] will-change-transform transform-gpu ${animate ? 'anim-text-groom' : 'opacity-0'
+          className={`w-[64px] h-[64px] sm:w-[76px] sm:h-[76px] md:w-[84px] md:h-[84px] my-1 sm:my-2 rounded-full border border-[#b5812d]/70 bg-[#fdf5eb]/60 flex items-center justify-center shadow-[0_2px_10px_rgba(100,20,30,0.12)] will-change-transform transform-gpu ${animate ? 'anim-text-groom' : 'opacity-0'
             }`}
         >
-          <img
-            src="./media/couples_arabic_names_logo.png"
-            alt="Taha & Zainab Arabic Calligraphy Logo"
-            className="w-full h-auto object-contain mx-auto select-none pointer-events-none"
-          />
+          <span className="font-cinzel text-lg sm:text-xl md:text-2xl font-semibold text-[#531322] tracking-wider">
+            H &amp; I
+          </span>
         </div>
 
         {/* 4. Couple Names & Nikah Invitation */}
         <div className="flex flex-col items-center justify-center space-y-1 sm:space-y-2 mt-0 sm:mt-2">
-          {/* Groom Name */}
-          <div className='flex flex-row justify-center items-center'>
+          {/* Couple Names */}
+          <div className='flex flex-row flex-wrap justify-center items-center'>
             <h1
-              className={`font-italiana font-normal text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-groom' : 'opacity-0'
+              className={`font-italiana font-normal text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-groom' : 'opacity-0'
                 }`}
             >
-              Taha
+              Hasan
             </h1>
 
             {/* Ampersand */}
@@ -100,15 +98,15 @@ export const Slide1: React.FC<Slide1Props> = ({ animate = true }) => {
               className={`font-light text-2xl sm:text-4xl md:text-5xl text-[#b5812d] drop-shadow-sm my-0 mx-2 sm:my-1 will-change-transform ${animate ? 'anim-text-ampersand' : 'opacity-0'
                 }`}
             >
-              &
+              &amp;
             </span>
 
             {/* Bride Name */}
             <h1
-              className={`font-italiana font-normal text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-bride' : 'opacity-0'
+              className={`font-italiana font-normal text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-[#531322] tracking-wide whitespace-nowrap drop-shadow-[0_2px_6px_rgba(83,19,34,0.15)] will-change-transform ${animate ? 'anim-text-bride' : 'opacity-0'
                 }`}
             >
-              Zainab
+              Dr. Irwin
             </h1>
           </div>
           {/* Invitation Line */}

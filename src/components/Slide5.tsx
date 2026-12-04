@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Calendar, CalendarPlus, MapPin, X, Check, ExternalLink, Download } from 'lucide-react';
 
 interface ScheduleEntry {
@@ -25,72 +25,54 @@ interface EventItem {
   schedule: ScheduleEntry[];
 }
 
-const getEvents = (isInvitation: boolean): EventItem[] => [
+const VENUE_FULL = 'VITS Kamat Resort, Naroli Road, Silvassa';
+
+const EVENTS: EventItem[] = [
   {
     id: 'event-1',
-    badge: 'EVENT 1',
-    titleLines: ['RASMO KE RANG,', 'KHUSHIYON KE SANG!'],
-    subtitle: 'JOIN US AS WE CELEBRATE THIS SPECIAL OCCASION TOGETHER.',
-    extraTitle: "",
-    dayNumber: '27',
-    monthYear: 'NOVEMBER 2026',
-    weekday: 'Friday',
-    dateDisplay: '27 NOV 2026',
-    startDateIso: '2026-11-27T09:00:00',
-    endDateIso: '2026-11-27T22:30:00',
-    icsStart: '20261127T090000',
-    icsEnd: '20261127T223000',
-    location: 'Raj Farms & Stays',
-    description: 'Join us as we celebrate this special occasion together. Rasmo Ka Rang celebrations for Taha & Zainab wedding.\n\nSchedule:\n• 9:00 AM — Mehendi\n• 11:00 AM — Katho Kutva Ni Rasam\n• Magrib Ni Namaz Baad — Varghodo\n• 8:00 PM — Darees',
+    badge: 'DAY 1',
+    titleLines: ['HALDI &', 'RING CEREMONY'],
+    subtitle: 'FOLLOWED BY DINNER. JOIN US FOR AN EVENING OF JOY & BLESSINGS.',
+    extraTitle: '',
+    dayNumber: '26',
+    monthYear: 'DECEMBER 2026',
+    weekday: 'Saturday',
+    dateDisplay: '26 DEC 2026',
+    startDateIso: '2026-12-26T17:00:00',
+    endDateIso: '2026-12-26T22:30:00',
+    icsStart: '20261226T170000',
+    icsEnd: '20261226T223000',
+    location: VENUE_FULL,
+    description: 'Join us as we celebrate Hasan & Dr. Irwin.\n\nSchedule:\n• 5:00 PM — Haldi\n• 8:00 PM — Ring Ceremony (Followed by Dinner)',
     schedule: [
-      { time: '09:00 AM', title: 'Mehendi' },
-      { time: '11:00 PM', title: 'Katho Kutva Ni Rasam' },
-      { time: '06:15 PM', title: 'Varghodo' },
-      { time: '08:00 PM', title: 'Darees' },
+      { time: '05:00 PM', title: 'Haldi' },
+      { time: '08:00 PM', title: 'Ring Ceremony (Followed by Dinner)' },
     ],
   },
   {
     id: 'event-2',
-    badge: 'EVENT 2',
-    titleLines: ['Reception'],
-    subtitle: 'JOIN US AS WE CELEBRATE THIS SPECIAL OCCASION TOGETHER.',
-    extraTitle: "",
-    dayNumber: '28',
-    monthYear: 'NOVEMBER 2026',
-    weekday: 'Saturday',
-    dateDisplay: '28 NOV 2026',
-    startDateIso: isInvitation ? '2026-11-28T10:00:00' : '2026-11-28T19:00:00',
-    endDateIso: '2026-11-28T23:00:00',
-    icsStart: isInvitation ? '20261128T100000' : '20261128T190000',
-    icsEnd: '20261128T230000',
-    location: 'Raj Farms & Stays',
-    description: isInvitation
-      ? 'Join us as we celebrate this special occasion together. The Great Wedding Game Carnival & Reception for Taha & Zainab wedding.\n\nSchedule:\n• 10:00 AM — Games Carnival\n• 7:00 PM — Reception'
-      : 'Join us as we celebrate this special occasion together. Reception for Taha & Zainab wedding.\n\nSchedule:\n• 7:00 PM — Reception',
+    badge: 'DAY 2',
+    titleLines: ['NIKAH', 'CEREMONY'],
+    subtitle: 'FOLLOWED BY LUNCH. SEEKING YOUR DUAS & WARM PRESENCE.',
+    extraTitle: '',
+    dayNumber: '27',
+    monthYear: 'DECEMBER 2026',
+    weekday: 'Sunday',
+    dateDisplay: '27 DEC 2026',
+    startDateIso: '2026-12-27T12:30:00',
+    endDateIso: '2026-12-27T15:30:00',
+    icsStart: '20261227T123000',
+    icsEnd: '20261227T153000',
+    location: VENUE_FULL,
+    description: 'Join us for the blessed Nikah ceremony of Hasan & Dr. Irwin.\n\nSchedule:\n• 12:30 PM — Nikah (Followed by Lunch)',
     schedule: [
-      ...(isInvitation ? [{ time: '10:00 AM', title: 'Games Carnival' }] : []),
-      { time: '7:00 PM', title: 'Reception' },
+      { time: '12:30 PM', title: 'Nikah (Followed by Lunch)' },
     ],
   },
 ];
 
-const checkIsInvitation = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-  const search = window.location.search.toLowerCase();
-  return (
-    path.includes('/invitation') ||
-    path.includes('invitation') ||
-    hash.includes('/invitation') ||
-    hash.includes('invitation') ||
-    search.includes('invitation')
-  );
-};
-
 export const Slide5: React.FC = () => {
-  const [isInvitation, setIsInvitation] = useState<boolean>(checkIsInvitation);
-  const events = useMemo(() => getEvents(isInvitation), [isInvitation]);
+  const events = EVENTS;
   const sectionRef = useRef<HTMLElement | null>(null);
   const event1Ref = useRef<HTMLDivElement | null>(null);
   const event2Ref = useRef<HTMLDivElement | null>(null);
@@ -112,20 +94,6 @@ export const Slide5: React.FC = () => {
   // Calendar Modal state
   const [activeEvent, setActiveEvent] = useState<EventItem | null>(null);
   const [copied, setCopied] = useState<boolean>(false);
-
-  // Monitor URL changes
-  useEffect(() => {
-    const handleUrlChange = () => {
-      setIsInvitation(checkIsInvitation());
-    };
-
-    window.addEventListener('popstate', handleUrlChange);
-    window.addEventListener('hashchange', handleUrlChange);
-    return () => {
-      window.removeEventListener('popstate', handleUrlChange);
-      window.removeEventListener('hashchange', handleUrlChange);
-    };
-  }, []);
 
   // Scroll direction detection and center viewport car tracking
   useEffect(() => {
@@ -210,14 +178,14 @@ export const Slide5: React.FC = () => {
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isInvitation]);
+  }, []);
 
 
   // Calendar handlers
   const handleGoogleCalendar = useCallback((event: EventItem) => {
     const start = event.icsStart;
     const end = event.icsEnd;
-    const title = encodeURIComponent(`${event.titleLines.join(' ')} | Taha & Zainab`);
+    const title = encodeURIComponent(`${event.titleLines.join(' ')} | Hasan & Dr. Irwin`);
     const details = encodeURIComponent(`${event.description}\n\nVenue: ${event.location}`);
     const location = encodeURIComponent(event.location);
     const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}&location=${location}`;
@@ -225,26 +193,24 @@ export const Slide5: React.FC = () => {
   }, []);
 
   const handleOutlookCalendar = useCallback((event: EventItem) => {
-    const title = encodeURIComponent(`${event.titleLines.join(' ')} | Taha & Zainab`);
+    const title = encodeURIComponent(`${event.titleLines.join(' ')} | Hasan & Dr. Irwin`);
     const body = encodeURIComponent(`${event.description}\n\nVenue: ${event.location}`);
     const location = encodeURIComponent(event.location);
-    const start = `${event.startDateIso}:00`;
-    const end = `${event.endDateIso}:00`;
-    const url = `https://outlook.live.com/calendar/0/action/compose?allday=false&startdt=${start}&enddt=${end}&subject=${title}&body=${body}&location=${location}`;
+    const url = `https://outlook.live.com/calendar/0/action/compose?allday=false&startdt=${event.startDateIso}&enddt=${event.endDateIso}&subject=${title}&body=${body}&location=${location}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   }, []);
 
   const handleDownloadIcs = useCallback((event: EventItem) => {
-    const title = `${event.titleLines.join(' ')} | Taha & Zainab`;
+    const title = `${event.titleLines.join(' ')} | Hasan & Dr. Irwin`;
     const nowStamp = new Date().toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Taha & Zainab Wedding//EN',
+      'PRODID:-//Hasan & Dr. Irwin Wedding//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      `UID:${event.id}-${Date.now()}@tahazainab.wedding`,
+      `UID:${event.id}-${Date.now()}@hasanirwin.wedding`,
       `DTSTAMP:${nowStamp}`,
       `DTSTART:${event.icsStart}`,
       `DTEND:${event.icsEnd}`,
@@ -261,7 +227,7 @@ export const Slide5: React.FC = () => {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', `${event.id}-taha-zainab-wedding.ics`);
+    link.setAttribute('download', `${event.id}-hasan-irwin-wedding.ics`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -272,7 +238,7 @@ export const Slide5: React.FC = () => {
     const scheduleLines = event.schedule && event.schedule.length > 0
       ? '\n\nSchedule:\n' + event.schedule.map((s) => `• ${s.time}: ${s.title}`).join('\n')
       : '';
-    const text = `${event.titleLines.join(' ')}\nDate: ${event.dateDisplay} (${event.weekday})${scheduleLines}\nVenue: ${event.location}\nCelebrating Taha & Zainab's Wedding!`;
+    const text = `${event.titleLines.join(' ')}\nDate: ${event.dateDisplay} (${event.weekday})${scheduleLines}\nVenue: ${event.location}\nCelebrating Hasan & Dr. Irwin's Wedding!`;
     navigator.clipboard.writeText(text).then(() => {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
@@ -379,13 +345,12 @@ export const Slide5: React.FC = () => {
         <div className="flex-1 flex flex-col justify-center gap-16 sm:gap-24 md:gap-28 max-w-5xl mx-auto w-full my-6 sm:my-10">
 
           {/* ========================================================= */}
-          {/* EVENT 1 ROW: Frame on Left, Date 27 on Right             */}
+          {/* EVENT 1 ROW: Frame on Left, Date 26 on Right              */}
           {/* ========================================================= */}
-          {isInvitation && (
-            <div
-              ref={event1Ref}
-              className="relative w-full flex items-center justify-"
-            >
+          <div
+            ref={event1Ref}
+            className="relative w-full flex items-center justify-center"
+          >
               {/* Center Golden Circle Node on Line */}
               <div
                 ref={dot1Ref}
@@ -466,7 +431,7 @@ export const Slide5: React.FC = () => {
                   </div>
                 </div>
 
-                {/* Extended Schedule Area: 27 November 2026 Itinerary */}
+                {/* Extended Schedule Area: 26 December 2026 Itinerary */}
                 <div className="w-full max-w-[270px] xs:max-w-[310px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[430px] mt-1.5 sm:mt-2.5 p-2 xs:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#fffefc]/95 via-[#faf3e7]/95 to-[#f6ecdc]/95 border-2 border-[#d4aa5c]/60 shadow-[0_8px_24px_rgba(100,45,25,0.08)] backdrop-blur-sm relative overflow-hidden">
                   {/* Subtle corner diamond accents */}
                   <span className="absolute top-1.5 left-2 text-[8px] text-[#c99a4e]/40 select-none pointer-events-none">❖</span>
@@ -534,10 +499,9 @@ export const Slide5: React.FC = () => {
                 </span>
               </div>
             </div>
-          )}
 
           {/* ========================================================= */}
-          {/* EVENT 2 ROW: Date 28 on Left, Frame on Right             */}
+          {/* EVENT 2 ROW: Date 27 on Left, Frame on Right             */}
           {/* ========================================================= */}
           <div
             ref={event2Ref}
@@ -596,9 +560,9 @@ export const Slide5: React.FC = () => {
                 {/* Inner Content Area overlaid on scroll parchment */}
                 <div className="absolute -mt-3 top-[14%] bottom-[15%] sm:top-[17%] sm:bottom-[20%] left-[12%] right-[12%] sm:left-[13%] sm:right-[13%] flex flex-col px-1 items-center justify-center gap-0 xs:gap-0 sm:gap-0 text-center py-0 sm:py-1">
                   {/* Badge */}
-                  {isInvitation && (<span className="font-cinzel text-[8.5px] xs:text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.22em] font-semibold text-[#8b5a2b] mt-0 sm:mt-2">
+                  <span className="font-cinzel text-[8.5px] xs:text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.22em] font-semibold text-[#8b5a2b] mt-0 sm:mt-2">
                     {events[1].badge}
-                  </span>)}
+                  </span>
 
                   {/* Event Title */}
                   <div className="py-0 sm:py-0">
@@ -646,7 +610,7 @@ export const Slide5: React.FC = () => {
                 </div>
               </div>
 
-              {/* Extended Schedule Area: 28 November 2026 Itinerary */}
+              {/* Extended Schedule Area: 27 December 2026 Itinerary */}
               <div className="w-full max-w-[270px] xs:max-w-[310px] sm:max-w-[360px] md:max-w-[400px] lg:max-w-[430px] mt-1.5 sm:mt-2.5 p-2 xs:p-2.5 sm:p-4 rounded-xl sm:rounded-2xl bg-gradient-to-b from-[#fffefc]/95 via-[#faf3e7]/95 to-[#f6ecdc]/95 border-2 border-[#d4aa5c]/60 shadow-[0_8px_24px_rgba(100,45,25,0.08)] backdrop-blur-sm relative overflow-hidden">
                 {/* Subtle corner diamond accents */}
                 <span className="absolute top-1.5 left-2 text-[8px] text-[#c99a4e]/40 select-none pointer-events-none">❖</span>

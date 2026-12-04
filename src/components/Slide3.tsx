@@ -112,8 +112,8 @@ export const Slide3: React.FC = () => {
             <span className="font-sans text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-[#b88628] font-medium mb-1 sm:mb-2">
               The Groom
             </span>
-            <h3 className="font-italiana text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide mb-1 drop-shadow-sm">
-              Taha
+            <h3 className="font-italiana text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide mb-1 drop-shadow-sm">
+              Hasan
             </h3>
             <p
               className="italic text-[11px] sm:text-[12px] text-[#7d2f3f] tracking-wide mt-1.5 sm:mt-2 transition-all duration-1000 ease-out"
@@ -121,7 +121,7 @@ export const Slide3: React.FC = () => {
               Son of
             </p>
             <span className="text-[11px] sm:text-[12px] text-[#7d2f3f] tracking-wide mt-1.5 sm:mt-2">
-              Masuma & Mohammad Quettawala
+              Alnavaz &amp; Samsha Rayani
             </span>
           </div>
 
@@ -148,8 +148,8 @@ export const Slide3: React.FC = () => {
             <span className="font-sans text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.25em] text-[#b88628] font-medium mb-1 sm:mb-2">
               The Bride
             </span>
-            <h3 className="font-italiana text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide mb-1 drop-shadow-sm">
-              Zainab
+            <h3 className="font-italiana text-3xl xs:text-4xl sm:text-5xl md:text-6xl text-[#4e1220] tracking-wide mb-1 whitespace-nowrap drop-shadow-sm">
+              Dr. Irwin
             </h3>
             <p
               className="italic text-[11px] sm:text-[12px] text-[#7d2f3f] tracking-wide mt-1.5 sm:mt-2 transition-all duration-1000 ease-out"
@@ -157,7 +157,7 @@ export const Slide3: React.FC = () => {
               Daughter of
             </p>
             <span className="text-[11px] sm:text-[12px] text-[#7d2f3f] tracking-wide mt-1.5 sm:mt-2">
-              Rashida & Najmuddin Tinwala
+              Iqbal &amp; Anjum Meghani
             </span>
           </div>
         </div>

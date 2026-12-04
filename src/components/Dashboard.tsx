@@ -109,7 +109,7 @@ export const Dashboard: React.FC = () => {
       {/* Header */}
       <div className="bg-[#6b1d2e] text-white px-4 sm:px-8 py-5 flex items-center justify-between shadow-lg">
         <div>
-          <p className="font-script text-xl text-[#d4a853]">Taha & Zainab</p>
+          <p className="font-script text-xl text-[#d4a853]">Hasan &amp; Dr. Irwin</p>
           <h1 className="font-cinzel text-lg sm:text-2xl font-semibold tracking-wide">RSVP Dashboard</h1>
         </div>
         <div className="flex items-center gap-2">
@@ -179,9 +179,9 @@ export const Dashboard: React.FC = () => {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {/* 27th */}
+            {/* 26th Dec */}
             <div className="bg-[#fdf8f2] rounded-xl p-4 border border-[#e8d5b8]">
-              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">27th — Rasmo Ka Rang</p>
+              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">26th Dec — Haldi &amp; Ring Ceremony</p>
               <div className="flex items-baseline gap-3">
                 <div>
                   <p className="font-cinzel text-2xl font-bold text-[#6b1d2e]">{loading ? '—' : event1Attendees.length}</p>
@@ -193,9 +193,9 @@ export const Dashboard: React.FC = () => {
                 </div>
               </div>
             </div>
-            {/* 28th */}
+            {/* 27th Dec */}
             <div className="bg-[#fdf8f2] rounded-xl p-4 border border-[#e8d5b8]">
-              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">28th — Wedding Carnival</p>
+              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">27th Dec — Nikah &amp; Lunch</p>
               <div className="flex items-baseline gap-3">
                 <div>
                   <p className="font-cinzel text-2xl font-bold text-[#6b1d2e]">{loading ? '—' : event2Attendees.length}</p>
@@ -209,7 +209,7 @@ export const Dashboard: React.FC = () => {
             </div>
             {/* Both dates */}
             <div className="bg-[#f9f0f2] rounded-xl p-4 border border-[#d9a8b3]">
-              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">Both Dates (27th & 28th)</p>
+              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">Both Dates (26th &amp; 27th Dec)</p>
               <div className="flex items-baseline gap-3">
                 <div>
                   <p className="font-cinzel text-2xl font-bold text-[#6b1d2e]">{loading ? '—' : bothDatesAttendees.length}</p>
@@ -323,7 +323,7 @@ export const Dashboard: React.FC = () => {
                       </td>
                       <td className="px-4 py-3 font-sans text-[#6b4a2a] text-[11px] max-w-[180px]">
                         {e.events.length > 0
-                          ? e.events.map(ev => ev === 'event1' ? 'Rasmo Ka Rang' : 'Wedding Carnival').join(', ')
+                          ? e.events.map(ev => ev === 'event1' ? 'Haldi & Ring Ceremony' : 'Nikah & Lunch').join(', ')
                           : <span className="text-[#c4a882]">—</span>
                         }
                       </td>

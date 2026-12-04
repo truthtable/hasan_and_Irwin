@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MapPin, Check, X, Edit3, Search, Loader2, Sparkles, Phone } from 'lucide-react';
+import { MapPin, Check, X, Edit3, Search, Loader2, Sparkles } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { supabase } from '../lib/supabase';
 
@@ -19,47 +19,18 @@ const RSVP_STORAGE_KEY = 'wedding_rsvp_id';
 const RSVP_DATA_STORAGE_KEY = 'wedding_rsvp_data';
 
 // ── Slide 7 ────────────────────────────────────────────────────────────────
-const checkIsInvitation = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-  const search = window.location.search.toLowerCase();
-  return (
-    path.includes('/invitation') ||
-    path.includes('invitation') ||
-    hash.includes('/invitation') ||
-    hash.includes('invitation') ||
-    search.includes('invitation')
-  );
-};
-
 const EVENTS_OPTIONS = [
-  { id: 'event1', label: 'RASMO KA RANG,\nKHUSHIYON KE SANG!', date: "27th" },
-  { id: 'event2', label: 'THE GREAT\nWEDDING GAME\nCARNIVAL!', date: "28th" },
+  { id: 'event1', label: 'HALDI &\nRING CEREMONY', date: '26th Dec' },
+  { id: 'event2', label: 'NIKAH &\nLUNCH', date: '27th Dec' },
 ];
 
-const LOCATION_URL = 'https://maps.app.goo.gl/myz9bAuRhArG69fr7';
-const VENUE_PHONE = '+919924461853';
-const VENUE_PHONE_DISPLAY = '+91 99244 61853';
+const LOCATION_URL = 'https://maps.app.goo.gl/TpCFFDZotcgnGdkGA';
+const VENUE_NAME = 'VITS Kamat Resort';
+const VENUE_ADDRESS = 'Naroli Road, Silvassa';
 
 export const Slide7: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
-  const [isInvitation, setIsInvitation] = useState(checkIsInvitation);
-
-  // Monitor URL changes
-  useEffect(() => {
-    const handleUrlChange = () => {
-      setIsInvitation(checkIsInvitation());
-    };
-
-    window.addEventListener('popstate', handleUrlChange);
-    window.addEventListener('hashchange', handleUrlChange);
-    return () => {
-      window.removeEventListener('popstate', handleUrlChange);
-      window.removeEventListener('hashchange', handleUrlChange);
-    };
-  }, []);
 
   // Identification & Mode
   const [existingId, setExistingId] = useState<string | null>(null);
@@ -203,7 +174,7 @@ export const Slide7: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) { setError('Please enter your name.'); return; }
-    if (isInvitation && attending && selectedEvents.length === 0) {
+    if (attending && selectedEvents.length === 0) {
       setError('Please select at least one celebration to join.');
       return;
     }
@@ -213,9 +184,7 @@ export const Slide7: React.FC = () => {
     try {
       const cleanName = name.trim();
       const cleanPhone = phone.trim() ? phone.trim().slice(-10) : null;
-      const finalEvents = attending
-        ? (isInvitation ? selectedEvents : ['event2'])
-        : [];
+      const finalEvents = attending ? selectedEvents : [];
       const payload = {
         name: cleanName,
         phone: cleanPhone,
@@ -397,7 +366,7 @@ export const Slide7: React.FC = () => {
                       {attending && selectedEvents.length > 0 && (
                         <div className="border-b border-[#d6b08a]/30 pb-2">
                           <span className="block font-cinzel text-[#8b5a2b] uppercase tracking-wider text-[11px] mb-1">
-                            {isInvitation ? 'Events Joining' : 'Event Joining'}
+                            Events Joining
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedEvents.map(evId => {
@@ -480,8 +449,8 @@ export const Slide7: React.FC = () => {
                       </button>
                     </div>
 
-                    {/* Event checkboxes (only when attending AND on invitation URL) */}
-                    {attending === true && isInvitation && (
+                    {/* Event checkboxes (when attending) */}
+                    {attending === true && (
                       <div className="space-y-2">
                         <p className="font-cinzel text-xs font-semibold text-[#6b1d2e] tracking-wider uppercase">
                           Which celebration(s) will you join?
@@ -507,7 +476,7 @@ export const Slide7: React.FC = () => {
                                 onChange={() => toggleEvent(ev.id)}
                               />
                               <span
-                                className='text-base ms-1'
+                                className='text-sm ms-1 whitespace-nowrap'
                               >
                                 {ev.date}
                               </span>
@@ -515,7 +484,7 @@ export const Slide7: React.FC = () => {
                             </label>
                           ))}
 
-                          {/* Button for both dates 27th & 28th */}
+                          {/* Button for both dates 26th & 27th Dec */}
                           <button
                             type="button"
                             onClick={toggleBothEvents}
@@ -537,10 +506,10 @@ export const Slide7: React.FC = () => {
                               tabIndex={-1}
                               className="accent-[#6b1d2e] w-3.5 h-3.5 shrink-0 pointer-events-none"
                             />
-                            <span className="text-base ms-1 font-bold">
-                              27th &amp; 28th
+                            <span className="text-sm ms-1 font-bold">
+                              26th &amp; 27th Dec
                             </span>
-                            <span>Both Dates (Attending Both)</span>
+                            <span>Both Dates (Attending All)</span>
                           </button>
                         </div>
                       </div>
@@ -712,8 +681,11 @@ export const Slide7: React.FC = () => {
 
               <div className="text-center space-y-1">
                 <p className="font-cinzel text-xs font-semibold text-[#6b1d2e] tracking-widest uppercase">Venue</p>
+                <p className="font-cinzel text-sm font-semibold text-[#6b1d2e] leading-snug">
+                  {VENUE_NAME}
+                </p>
                 <p className="font-cormorant text-sm italic text-[#8b5a2b] leading-snug">
-                  Raj Farms & Stays
+                  {VENUE_ADDRESS}
                 </p>
               </div>
 
@@ -727,14 +699,6 @@ export const Slide7: React.FC = () => {
                 >
                   <MapPin className="w-5 h-5 text-[#f6d59e] group-hover:scale-110 group-hover:text-amber-200 transition-all shrink-0" />
                   <span>Get Directions</span>
-                </a>
-
-                <a
-                  href={`tel:${VENUE_PHONE}`}
-                  className="w-full py-3 px-4 rounded-xl bg-[#faf5ef] hover:bg-[#f3e7d7] text-[#6b1d2e] font-cinzel font-semibold text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 border border-[#d6b08a] shadow-sm hover:border-[#6b1d2e] active:scale-[0.98] transition-all duration-200 cursor-pointer group"
-                >
-                  <Phone className="w-4 h-4 text-[#8b5a2b] group-hover:text-[#6b1d2e] transition-colors shrink-0" />
-                  <span>Call: {VENUE_PHONE_DISPLAY}</span>
                 </a>
               </div>
             </div>

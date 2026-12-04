@@ -69,7 +69,7 @@ export const DashboardLogin: React.FC<Props> = ({ onLogin }) => {
             <div className="w-14 h-14 rounded-full bg-white/10 border-2 border-white/30 flex items-center justify-center mx-auto mb-3">
               <Lock className="w-6 h-6 text-white" />
             </div>
-            <p className="font-script text-xl text-[#d4a853]">Taha & Zainab</p>
+            <p className="font-script text-xl text-[#d4a853]">Hasan &amp; Dr. Irwin</p>
             <h1 className="font-cinzel text-sm font-semibold tracking-[0.2em] text-white/90 uppercase mt-0.5">
               RSVP Dashboard
             </h1>

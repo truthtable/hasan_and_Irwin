@@ -419,25 +419,10 @@ const ScratchCardItem: React.FC<ScratchCardItemProps> = ({
   );
 };
 
-const checkIsInvitation = (): boolean => {
-  if (typeof window === 'undefined') return false;
-  const path = window.location.pathname.toLowerCase();
-  const hash = window.location.hash.toLowerCase();
-  const search = window.location.search.toLowerCase();
-  return (
-    path.includes('/invitation') ||
-    path.includes('invitation') ||
-    hash.includes('/invitation') ||
-    hash.includes('invitation') ||
-    search.includes('invitation')
-  );
-};
-
 export const Slide4: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [isInvitation, setIsInvitation] = useState(checkIsInvitation);
+  const [isRevealed26, setIsRevealed26] = useState(false);
   const [isRevealed27, setIsRevealed27] = useState(false);
-  const [isRevealed28, setIsRevealed28] = useState(false);
 
   const [timeLeft, setTimeLeft] = useState<TimeLeft>({
     days: '00',
@@ -447,20 +432,6 @@ export const Slide4: React.FC = () => {
   });
 
   const sectionRef = useRef<HTMLElement | null>(null);
-
-  // Monitor URL changes
-  useEffect(() => {
-    const handleUrlChange = () => {
-      setIsInvitation(checkIsInvitation());
-    };
-
-    window.addEventListener('popstate', handleUrlChange);
-    window.addEventListener('hashchange', handleUrlChange);
-    return () => {
-      window.removeEventListener('popstate', handleUrlChange);
-      window.removeEventListener('hashchange', handleUrlChange);
-    };
-  }, []);
 
   // Intersection Observer for scroll animation
   useEffect(() => {
@@ -480,10 +451,9 @@ export const Slide4: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Countdown timer: target Nov 27 if invitation, else Nov 28
+  // Countdown timer: target 26 December 2026 at 5:00 PM (Haldi)
   useEffect(() => {
-    const targetDateStr = isInvitation ? '2026-11-27T00:00:00' : '2026-11-28T00:00:00';
-    const targetDate = new Date(targetDateStr).getTime();
+    const targetDate = new Date('2026-12-26T17:00:00').getTime();
 
     const updateCountdown = () => {
       const now = new Date().getTime();
@@ -510,7 +480,7 @@ export const Slide4: React.FC = () => {
     updateCountdown();
     const timer = setInterval(updateCountdown, 1000);
     return () => clearInterval(timer);
-  }, [isInvitation]);
+  }, []);
 
   // Trigger double-sided golden confetti celebration
   const triggerConfetti = useCallback(() => {
@@ -563,17 +533,17 @@ export const Slide4: React.FC = () => {
     }, 320);
   }, []);
 
+  const revealCard26 = useCallback(() => {
+    setIsRevealed26(true);
+    triggerConfetti();
+  }, [triggerConfetti]);
+
   const revealCard27 = useCallback(() => {
     setIsRevealed27(true);
     triggerConfetti();
   }, [triggerConfetti]);
 
-  const revealCard28 = useCallback(() => {
-    setIsRevealed28(true);
-    triggerConfetti();
-  }, [triggerConfetti]);
-
-  const allRevealed = isInvitation ? isRevealed27 && isRevealed28 : isRevealed28;
+  const allRevealed = isRevealed26 && isRevealed27;
 
   return (
     <section
@@ -645,91 +615,58 @@ export const Slide4: React.FC = () => {
         </p>
 
         <h2 className="font-cinzel text-3xl sm:text-4xl md:text-5xl font-medium text-[#531322] tracking-[0.06em] mb-1 sm:mb-2 drop-shadow-[0_2px_4px_rgba(83,19,34,0.12)]">
-          {isInvitation ? 'Save The Dates' : 'Save The Date'}
+          Save The Dates
         </h2>
 
         <p className="font-sans text-[11px] sm:text-[13px] md:text-[14px] text-[#78404d] tracking-wide max-w-[340px] sm:max-w-md mx-auto mb-3 sm:mb-5 px-2 leading-relaxed">
-          {isInvitation
-            ? 'Scratch the golden cards below to uncover the days our celebrations begin.'
-            : 'Scratch the golden card below to uncover the day our forever begins.'}
+          Scratch the golden cards below to uncover the days our celebrations begin.
         </p>
 
-        {/* Scratch Cards Container */}
-        {isInvitation ? (
-          /* Two Scratch Cards for Dates 27 and 28 */
-          <div className="flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 lg:gap-8 w-full max-w-[350px] xs:max-w-[390px] sm:max-w-[450px] md:max-w-4xl lg:max-w-5xl mx-auto select-none my-1 sm:my-2">
-            {/* Card 1: 27 November 2026 */}
-            <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[420px] md:max-w-[420px] lg:max-w-[460px]">
-              <ScratchCardItem
-                dayName="Friday"
-                dayNumber="27"
-                monthYear="November 2026"
-                scratchSubtitle={['', '']}
-                eventSubtitle={['', '']}
-                isRevealed={isRevealed27}
-                onReveal={revealCard27}
-                isCompact
-              />
-            </div>
-
-            {/* Card 2: 28 November 2026 */}
-            <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[420px] md:max-w-[420px] lg:max-w-[460px]">
-              <ScratchCardItem
-                dayName="Saturday"
-                dayNumber="28"
-                monthYear="November 2026"
-                scratchSubtitle=""
-                eventSubtitle=""
-                isRevealed={isRevealed28}
-                onReveal={revealCard28}
-                isCompact
-              />
-            </div>
-          </div>
-        ) : (
-          /* Single Scratch Card for Date 28 */
-          <div className="relative w-full max-w-[370px] xs:max-w-[420px] sm:max-w-[540px] md:max-w-[620px] aspect-[1586/992] mx-auto select-none my-1 sm:my-2">
+        {/* Two Scratch Cards for Dates 26 and 27 December 2026 */}
+        <div className="flex flex-col md:flex-row items-center justify-center gap-3 sm:gap-4 md:gap-6 lg:gap-8 w-full max-w-[350px] xs:max-w-[390px] sm:max-w-[450px] md:max-w-4xl lg:max-w-5xl mx-auto select-none my-1 sm:my-2">
+          {/* Card 1: 26 December 2026 */}
+          <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[420px] md:max-w-[420px] lg:max-w-[460px]">
             <ScratchCardItem
               dayName="Saturday"
-              dayNumber="28"
-              monthYear="November 2026"
+              dayNumber="26"
+              monthYear="December 2026"
               scratchSubtitle=""
-              isRevealed={isRevealed28}
-              onReveal={revealCard28}
+              eventSubtitle={['Haldi • 5:00 PM', 'Ring Ceremony • 8:00 PM']}
+              isRevealed={isRevealed26}
+              onReveal={revealCard26}
+              isCompact
             />
           </div>
-        )}
+
+          {/* Card 2: 27 December 2026 */}
+          <div className="w-full max-w-[340px] xs:max-w-[380px] sm:max-w-[420px] md:max-w-[420px] lg:max-w-[460px]">
+            <ScratchCardItem
+              dayName="Sunday"
+              dayNumber="27"
+              monthYear="December 2026"
+              scratchSubtitle=""
+              eventSubtitle={['Nikah • 12:30 PM', 'Followed by Lunch']}
+              isRevealed={isRevealed27}
+              onReveal={revealCard27}
+              isCompact
+            />
+          </div>
+        </div>
 
         {/* Swipe to reveal hint */}
         <div className="h-5 sm:h-6 my-1 sm:my-2 flex items-center justify-center">
-          {isInvitation ? (
-            !allRevealed ? (
-              <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#9c6d23] font-medium flex items-center gap-1.5 opacity-90 animate-pulse">
-                <span>✦</span>
-                <span>Gently swipe each card to reveal</span>
-                <span>✦</span>
-              </p>
-            ) : (
-              <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#531322] font-semibold flex items-center gap-1.5 animate-fade-in">
-                <span>✦</span>
-                <span>Our Blessed Celebrations</span>
-                <span>✦</span>
-              </p>
-            )
+          {!allRevealed ? (
+            <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#9c6d23] font-medium flex items-center gap-1.5 opacity-90 animate-pulse">
+              <span>✦</span>
+              <span>Gently swipe each card to reveal</span>
+              <span>✦</span>
+            </p>
           ) : (
-            !allRevealed ? (
-              <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#9c6d23] font-medium flex items-center gap-1.5 opacity-90 animate-pulse">
-                <span>✦</span>
-                <span>Gently swipe to reveal</span>
-                <span>✦</span>
-              </p>
-            ) : (
-              <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#531322] font-semibold flex items-center gap-1.5 animate-fade-in">
-                <span>✦</span>
-                <span>Our Blessed Date</span>
-                <span>✦</span>
-              </p>
-            )
+            <p className="font-sans text-[9px] sm:text-[10px] uppercase tracking-[0.25em] text-[#531322] font-semibold flex items-center gap-1.5 animate-fade-in">
+              <span>✦</span>
+              <span>Our Blessed Celebrations</span>
+              <span>✦</span>
+            </p>
           )}
         </div>
 

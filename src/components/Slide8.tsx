@@ -60,16 +60,7 @@ export const Slide8: React.FC = () => {
           We await your blessed presence
         </p>
 
-        {/* Couple's Arabic Names Calligraphy Logo */}
-        {/* <div className="w-14 sm:w-16 md:w-20 my-1 drop-shadow-[0_2px_6px_rgba(100,20,30,0.18)]">
-          <img
-            src="./media/couples_arabic_names_logo.png"
-            alt="Taha & Zainab Arabic Calligraphy"
-            className="w-full h-auto object-contain mx-auto select-none pointer-events-none"
-          />
-        </div> */}
-
-        {/* 3. Wax Seal Badge with "T & Z" */}
+        {/* 3. Wax Seal Badge with "H & I" */}
         <div className="relative w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 my-1 sm:my-1.5 transition-transform duration-500 hover:scale-105">
           <img
             src="./media/Seal-Badge.webp"
@@ -78,14 +69,14 @@ export const Slide8: React.FC = () => {
           />
           <div className="absolute inset-0 flex items-center justify-center pb-0.5">
             <span className="font-cinzel font-bold text-[10px] sm:text-xs md:text-sm text-[#fff6e6] tracking-wider drop-shadow-[0_1px_2px_rgba(0,0,0,0.7)] select-none">
-              T &amp; Z
+              H &amp; I
             </span>
           </div>
         </div>
 
         {/* 4. Couple Names */}
         <h3 className="font-script italic text-2xl xs:text-3xl sm:text-4xl text-[#6B1E2F] font-medium tracking-wide mt-1 mb-0.5 drop-shadow-[0_1px_2px_rgba(255,255,255,0.85)]">
-          Taha &amp; Zainab
+          Hasan &amp; Dr. Irwin
         </h3>
 
         {/* 5. Floral Ornament Divider */}
@@ -93,9 +84,9 @@ export const Slide8: React.FC = () => {
           <span>-❦✿❦-</span>
         </div>
 
-        {/* 6. 2 DAYS | 1 BIG CELEBRATION | UNLIMITED MEMORIES */}
+        {/* 6. 2 DAYS | BIG CELEBRATION | UNLIMITED MEMORIES */}
         <p className="font-cinzel font-semibold text-[11px] xs:text-xs sm:text-sm md:text-[15px] text-[#8b5a2b] uppercase tracking-[0.16em] sm:tracking-[0.22em] max-w-xl mx-auto leading-relaxed mt-1.5 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-          BIG CELEBRATION | UNLIMITED MEMORIES
+          2 DAYS | BIG CELEBRATION | UNLIMITED MEMORIES
         </p>
 
         {/* 7. Your presence is our biggest celebration! */}
@@ -115,7 +106,7 @@ export const Slide8: React.FC = () => {
 
         {/* 10. Date */}
         <p className="font-cormorant font-semibold text-xs sm:text-sm text-[#9c6d3b] tracking-[0.18em] uppercase mt-2 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-          28th November 2026
+          26th &amp; 27th December 2026
         </p>
 
         {/* 11. Subtle Heart Accents */}
