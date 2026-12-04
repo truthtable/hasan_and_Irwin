@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { MapPin, Check, X, Edit3, Search, Loader2, Sparkles } from 'lucide-react';
+import { MapPin, Check, X, Edit3, Search, Loader2, Sparkles, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { supabase } from '../lib/supabase';
 
@@ -27,6 +27,8 @@ const EVENTS_OPTIONS = [
 const LOCATION_URL = 'https://maps.app.goo.gl/TpCFFDZotcgnGdkGA';
 const VENUE_NAME = 'VITS Kamat Resort';
 const VENUE_ADDRESS = 'Naroli Road, Silvassa';
+const VENUE_PHONE = '+919426779748';
+const VENUE_PHONE_DISPLAY = '+91 94267 79748';
 
 export const Slide7: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -699,6 +701,14 @@ export const Slide7: React.FC = () => {
                 >
                   <MapPin className="w-5 h-5 text-[#f6d59e] group-hover:scale-110 group-hover:text-amber-200 transition-all shrink-0" />
                   <span>Get Directions</span>
+                </a>
+
+                <a
+                  href={`tel:${VENUE_PHONE}`}
+                  className="w-full py-3 px-4 rounded-xl bg-[#faf5ef] hover:bg-[#f3e7d7] text-[#6b1d2e] font-cinzel font-semibold text-xs sm:text-sm tracking-wider flex items-center justify-center gap-2 border border-[#d6b08a] shadow-sm hover:border-[#6b1d2e] active:scale-[0.98] transition-all duration-200 cursor-pointer group"
+                >
+                  <Phone className="w-4 h-4 text-[#8b5a2b] group-hover:text-[#6b1d2e] transition-colors shrink-0" />
+                  <span>Call: {VENUE_PHONE_DISPLAY}</span>
                 </a>
               </div>
             </div>
