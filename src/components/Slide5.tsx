@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState, useCallback } from 'react';
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { Calendar, CalendarPlus, MapPin, X, Check, ExternalLink, Download } from 'lucide-react';
 import { useIsInvitation } from '../lib/invitation';
 
@@ -28,7 +28,7 @@ interface EventItem {
 
 const VENUE_FULL = 'VITS Kamat Resort, Naroli Road, Silvassa';
 
-const EVENTS: EventItem[] = [
+const getEvents = (isInvitation: boolean): EventItem[] => [
   {
     id: 'event-1',
     badge: 'DAY 1',
@@ -53,28 +53,33 @@ const EVENTS: EventItem[] = [
   {
     id: 'event-2',
     badge: 'DAY 2',
-    titleLines: ['NIKAH', 'CEREMONY'],
-    subtitle: 'FOLLOWED BY LUNCH. SEEKING YOUR DUAS & WARM PRESENCE.',
+    titleLines: isInvitation ? ['NIKAH &', 'RECEPTION'] : ['RECEPTION'],
+    subtitle: isInvitation
+      ? 'JOIN US FOR NIKAH, LUNCH & EVENING RECEPTION.'
+      : 'JOIN US AS WE CELEBRATE THIS SPECIAL OCCASION TOGETHER.',
     extraTitle: '',
     dayNumber: '27',
     monthYear: 'DECEMBER 2026',
     weekday: 'Sunday',
     dateDisplay: '27 DEC 2026',
-    startDateIso: '2026-12-27T12:30:00',
-    endDateIso: '2026-12-27T15:30:00',
-    icsStart: '20261227T123000',
-    icsEnd: '20261227T153000',
+    startDateIso: isInvitation ? '2026-12-27T12:30:00' : '2026-12-27T20:00:00',
+    endDateIso: '2026-12-27T23:00:00',
+    icsStart: isInvitation ? '20261227T123000' : '20261227T200000',
+    icsEnd: '20261227T230000',
     location: VENUE_FULL,
-    description: 'Join us for the blessed Nikah ceremony of Hasan & Dr. Irwin.\n\nSchedule:\n• 12:30 PM — Nikah (Followed by Lunch)',
+    description: isInvitation
+      ? 'Join us for the blessed Nikah ceremony & Reception of Hasan & Dr. Irwin.\n\nSchedule:\n• 12:30 PM — Nikah (Followed by Lunch)\n• 8:00 PM — Reception'
+      : 'Join us for the Reception of Hasan & Dr. Irwin.\n\nSchedule:\n• 8:00 PM — Reception',
     schedule: [
-      { time: '12:30 PM', title: 'Nikah (Followed by Lunch)' },
+      ...(isInvitation ? [{ time: '12:30 PM', title: 'Nikah (Followed by Lunch)' }] : []),
+      { time: '08:00 PM', title: 'Reception' },
     ],
   },
 ];
 
 export const Slide5: React.FC = () => {
   const isInvitation = useIsInvitation();
-  const events = EVENTS;
+  const events = useMemo(() => getEvents(isInvitation), [isInvitation]);
   const sectionRef = useRef<HTMLElement | null>(null);
   const event1Ref = useRef<HTMLDivElement | null>(null);
   const event2Ref = useRef<HTMLDivElement | null>(null);

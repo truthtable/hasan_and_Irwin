@@ -453,9 +453,9 @@ export const Slide4: React.FC = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Countdown timer: target 26 Dec (Haldi) if invitation, else 27 Dec (Nikah)
+  // Countdown timer: target 26 Dec (Haldi) if invitation, else 27 Dec 8:00 PM (Reception)
   useEffect(() => {
-    const targetDateStr = isInvitation ? '2026-12-26T17:00:00' : '2026-12-27T12:30:00';
+    const targetDateStr = isInvitation ? '2026-12-26T17:00:00' : '2026-12-27T20:00:00';
     const targetDate = new Date(targetDateStr).getTime();
 
     const updateCountdown = () => {
@@ -652,7 +652,7 @@ export const Slide4: React.FC = () => {
                 dayNumber="27"
                 monthYear="December 2026"
                 scratchSubtitle=""
-                eventSubtitle={['Nikah • 12:30 PM', 'Followed by Lunch']}
+                eventSubtitle={['Nikah • 12:30 PM', 'Reception • 8:00 PM']}
                 isRevealed={isRevealed27}
                 onReveal={revealCard27}
                 isCompact
@@ -660,14 +660,14 @@ export const Slide4: React.FC = () => {
             </div>
           </div>
         ) : (
-          /* Single Scratch Card for 27 December 2026 */
+          /* Single Scratch Card for 27 December 2026 (Reception) */
           <div className="relative w-full max-w-[370px] xs:max-w-[420px] sm:max-w-[540px] md:max-w-[620px] aspect-[1586/992] mx-auto select-none my-1 sm:my-2">
             <ScratchCardItem
               dayName="Sunday"
               dayNumber="27"
               monthYear="December 2026"
               scratchSubtitle=""
-              eventSubtitle={['Nikah • 12:30 PM', 'Followed by Lunch']}
+              eventSubtitle={['Reception • 8:00 PM']}
               isRevealed={isRevealed27}
               onReveal={revealCard27}
             />

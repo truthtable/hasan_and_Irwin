@@ -22,7 +22,7 @@ const RSVP_DATA_STORAGE_KEY = 'wedding_rsvp_data';
 // ── Slide 7 ────────────────────────────────────────────────────────────────
 const EVENTS_OPTIONS = [
   { id: 'event1', label: 'HALDI &\nRING CEREMONY', date: '26th Dec' },
-  { id: 'event2', label: 'NIKAH &\nLUNCH', date: '27th Dec' },
+  { id: 'event2', label: 'NIKAH &\nRECEPTION', date: '27th Dec' },
 ];
 
 const LOCATION_URL = 'https://maps.app.goo.gl/TpCFFDZotcgnGdkGA';
@@ -377,12 +377,15 @@ export const Slide7: React.FC = () => {
                           <div className="flex flex-wrap gap-1.5">
                             {selectedEvents.map(evId => {
                               const found = EVENTS_OPTIONS.find(e => e.id === evId);
+                              const label = !isInvitation && evId === 'event2'
+                                ? 'RECEPTION'
+                                : (found ? found.label.replace(/\n/g, ' ') : evId);
                               return (
                                 <span
                                   key={evId}
                                   className="px-2 py-0.5 rounded-md bg-[#6b1d2e]/10 text-[#6b1d2e] text-[10px] font-cinzel font-semibold tracking-wider"
                                 >
-                                  {found ? found.label.replace(/\n/g, ' ') : evId}
+                                  {label}
                                 </span>
                               );
                             })}

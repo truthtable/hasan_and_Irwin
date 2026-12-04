@@ -6,6 +6,7 @@ interface Slide0Props {
 }
 
 export const Slide0: React.FC<Slide0Props> = ({ onFinish }) => {
+
   const [isFading, setIsFading] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);

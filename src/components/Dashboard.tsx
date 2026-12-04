@@ -195,7 +195,7 @@ export const Dashboard: React.FC = () => {
             </div>
             {/* 27th Dec */}
             <div className="bg-[#fdf8f2] rounded-xl p-4 border border-[#e8d5b8]">
-              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">27th Dec — Nikah &amp; Lunch</p>
+              <p className="font-cinzel text-[10px] tracking-widest uppercase text-[#8b5a2b] mb-1">27th Dec — Nikah &amp; Reception</p>
               <div className="flex items-baseline gap-3">
                 <div>
                   <p className="font-cinzel text-2xl font-bold text-[#6b1d2e]">{loading ? '—' : event2Attendees.length}</p>
@@ -323,7 +323,7 @@ export const Dashboard: React.FC = () => {
                       </td>
                       <td className="px-4 py-3 font-sans text-[#6b4a2a] text-[11px] max-w-[180px]">
                         {e.events.length > 0
-                          ? e.events.map(ev => ev === 'event1' ? 'Haldi & Ring Ceremony' : 'Nikah & Lunch').join(', ')
+                          ? e.events.map(ev => ev === 'event1' ? 'Haldi & Ring Ceremony' : 'Nikah & Reception').join(', ')
                           : <span className="text-[#c4a882]">—</span>
                         }
                       </td>
