@@ -11,8 +11,8 @@ const decrypt = (cipher: string, pass: string): string => {
 };
 
 const SECRET_PASS = import.meta.env.VITE_SUPABASE_PASS || 'card_vault_pass_99';
-const ENC_URL = 'CxUGFCxMTloVBzYZFQkEPlJKEA4ZEC0aCAYEAXEDFAMSPVhKBk8RCw==';
-const ENC_KEY = 'EAMtFCoUDRwfHD4SDRYsKVpfAgc9PRo8OT9UQgYWBxEDLA9LIj42Ey0iJgUJLA==';
+const ENC_URL = 'CxUGFCxMTloUBicEGxwYMVRKCQUDECwABxoUB3EDFAMSPVhKBk8RCw==';
+const ENC_KEY = 'EAMtFCoUDRwfHD4SDRYsbkBMGw9KIysVF0cHLCc2CxQ2HnRBMj4fUmkbGyUvFg==';
 
 export const supabase = createClient(
   decrypt(ENC_URL, SECRET_PASS),
