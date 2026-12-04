@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { MapPin, Check, X, Edit3, Search, Loader2, Sparkles, Phone } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { supabase } from '../lib/supabase';
+import { useIsInvitation } from '../lib/invitation';
 
 // ── Types ──────────────────────────────────────────────────────────────────
 export interface RSVPEntry {
@@ -33,6 +34,7 @@ const VENUE_PHONE_DISPLAY = '+91 94267 79748';
 export const Slide7: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const isInvitation = useIsInvitation();
 
   // Identification & Mode
   const [existingId, setExistingId] = useState<string | null>(null);
@@ -176,7 +178,7 @@ export const Slide7: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) { setError('Please enter your name.'); return; }
-    if (attending && selectedEvents.length === 0) {
+    if (isInvitation && attending && selectedEvents.length === 0) {
       setError('Please select at least one celebration to join.');
       return;
     }
@@ -186,7 +188,9 @@ export const Slide7: React.FC = () => {
     try {
       const cleanName = name.trim();
       const cleanPhone = phone.trim() ? phone.trim().slice(-10) : null;
-      const finalEvents = attending ? selectedEvents : [];
+      const finalEvents = attending
+        ? (isInvitation ? selectedEvents : ['event2'])
+        : [];
       const payload = {
         name: cleanName,
         phone: cleanPhone,
@@ -368,7 +372,7 @@ export const Slide7: React.FC = () => {
                       {attending && selectedEvents.length > 0 && (
                         <div className="border-b border-[#d6b08a]/30 pb-2">
                           <span className="block font-cinzel text-[#8b5a2b] uppercase tracking-wider text-[11px] mb-1">
-                            Events Joining
+                            {isInvitation ? 'Events Joining' : 'Event Joining'}
                           </span>
                           <div className="flex flex-wrap gap-1.5">
                             {selectedEvents.map(evId => {
@@ -451,8 +455,8 @@ export const Slide7: React.FC = () => {
                       </button>
                     </div>
 
-                    {/* Event checkboxes (when attending) */}
-                    {attending === true && (
+                    {/* Event checkboxes (only when attending AND on invitation URL) */}
+                    {attending === true && isInvitation && (
                       <div className="space-y-2">
                         <p className="font-cinzel text-xs font-semibold text-[#6b1d2e] tracking-wider uppercase">
                           Which celebration(s) will you join?

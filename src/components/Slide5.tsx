@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Calendar, CalendarPlus, MapPin, X, Check, ExternalLink, Download } from 'lucide-react';
+import { useIsInvitation } from '../lib/invitation';
 
 interface ScheduleEntry {
   time: string;
@@ -72,6 +73,7 @@ const EVENTS: EventItem[] = [
 ];
 
 export const Slide5: React.FC = () => {
+  const isInvitation = useIsInvitation();
   const events = EVENTS;
   const sectionRef = useRef<HTMLElement | null>(null);
   const event1Ref = useRef<HTMLDivElement | null>(null);
@@ -178,7 +180,7 @@ export const Slide5: React.FC = () => {
     handleScroll();
 
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [isInvitation]);
 
 
   // Calendar handlers
@@ -347,10 +349,11 @@ export const Slide5: React.FC = () => {
           {/* ========================================================= */}
           {/* EVENT 1 ROW: Frame on Left, Date 26 on Right              */}
           {/* ========================================================= */}
-          <div
-            ref={event1Ref}
-            className="relative w-full flex items-center justify-center"
-          >
+          {isInvitation && (
+            <div
+              ref={event1Ref}
+              className="relative w-full flex items-center justify-center"
+            >
               {/* Center Golden Circle Node on Line */}
               <div
                 ref={dot1Ref}
@@ -499,6 +502,7 @@ export const Slide5: React.FC = () => {
                 </span>
               </div>
             </div>
+          )}
 
           {/* ========================================================= */}
           {/* EVENT 2 ROW: Date 27 on Left, Frame on Right             */}
@@ -560,9 +564,11 @@ export const Slide5: React.FC = () => {
                 {/* Inner Content Area overlaid on scroll parchment */}
                 <div className="absolute -mt-3 top-[14%] bottom-[15%] sm:top-[17%] sm:bottom-[20%] left-[12%] right-[12%] sm:left-[13%] sm:right-[13%] flex flex-col px-1 items-center justify-center gap-0 xs:gap-0 sm:gap-0 text-center py-0 sm:py-1">
                   {/* Badge */}
-                  <span className="font-cinzel text-[8.5px] xs:text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.22em] font-semibold text-[#8b5a2b] mt-0 sm:mt-2">
-                    {events[1].badge}
-                  </span>
+                  {isInvitation && (
+                    <span className="font-cinzel text-[8.5px] xs:text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.22em] font-semibold text-[#8b5a2b] mt-0 sm:mt-2">
+                      {events[1].badge}
+                    </span>
+                  )}
 
                   {/* Event Title */}
                   <div className="py-0 sm:py-0">

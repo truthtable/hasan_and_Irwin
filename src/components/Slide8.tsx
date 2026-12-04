@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useIsInvitation } from '../lib/invitation';
 
 export const Slide8: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const isInvitation = useIsInvitation();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -86,7 +88,9 @@ export const Slide8: React.FC = () => {
 
         {/* 6. 2 DAYS | BIG CELEBRATION | UNLIMITED MEMORIES */}
         <p className="font-cinzel font-semibold text-[11px] xs:text-xs sm:text-sm md:text-[15px] text-[#8b5a2b] uppercase tracking-[0.16em] sm:tracking-[0.22em] max-w-xl mx-auto leading-relaxed mt-1.5 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-          2 DAYS | BIG CELEBRATION | UNLIMITED MEMORIES
+          {isInvitation
+            ? '2 DAYS | BIG CELEBRATION | UNLIMITED MEMORIES'
+            : 'BIG CELEBRATION | UNLIMITED MEMORIES'}
         </p>
 
         {/* 7. Your presence is our biggest celebration! */}
@@ -106,7 +110,7 @@ export const Slide8: React.FC = () => {
 
         {/* 10. Date */}
         <p className="font-cormorant font-semibold text-xs sm:text-sm text-[#9c6d3b] tracking-[0.18em] uppercase mt-2 drop-shadow-[0_1px_1px_rgba(255,255,255,0.8)]">
-          26th &amp; 27th December 2026
+          {isInvitation ? '26th & 27th December 2026' : '27th December 2026'}
         </p>
 
         {/* 11. Subtle Heart Accents */}
